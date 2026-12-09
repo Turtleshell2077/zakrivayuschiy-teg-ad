@@ -13,4 +13,299 @@
 .page {
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  padding-block: 100px;
+  font-family: var(--font-family-main, 'Inter'), Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.167;
+  font-variation-settings: 'wght' var(--font-weight-text, 400);
+  color: var(--text-color, #000);
+  background-color: var(--page-background-color, #e7e7e7);
+  background-image: var(--page-background-image);
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* Общая резиновая ширина для шапки и карточек */
+.container {
+  inline-size: var(--block-width, 700px);
+  max-inline-size: 100%;
+  margin-inline: auto;
+}
+
+/* Шапка */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: var(--header-padding-block, 128px) 10px;
+  border: 2px solid var(--accent-color, #000);
+  background-color: var(--surface-color, #fff);
+  font-family: var(--font-family-accent, 'Press Start 2P'), monospace;
+  line-height: 1;
+  text-align: center;
+}
+
+.header__logo {
+  font-size: var(--logo-font-size, 65px);
+}
+
+.header__title {
+  font-size: var(--header-title-font-size, 23px);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* Лента карточек */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  margin-block: 100px 50px;
+}
+
+.card {
+  border: 2px solid var(--accent-color, #000);
+  background-color: var(--surface-color, #fff);
+}
+
+.card__title {
+  padding: 5px 10px;
+  border-block-end: 2px solid var(--accent-color, #000);
+  font-size: inherit;
+  font-weight: inherit;
+  font-variation-settings: 'wght' var(--font-weight-title, 700);
+  line-height: inherit;
+}
+
+.card__image-wrapper {
+  position: relative;
+}
+
+.card__picture {
+  display: block;
+}
+
+.card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+.card__image_filter_sepia {
+  filter: sepia(0.6);
+}
+
+.card__image_filter_grayscale {
+  filter: grayscale(1);
+}
+
+.card__image_filter_dramatic {
+  filter: contrast(1.4) brightness(0.8);
+}
+
+.card__image_filter_faded {
+  filter: opacity(0.6);
+}
+
+.card__image_filter_saturated {
+  filter: saturate(1.6);
+}
+
+.card__image_filter_rotated {
+  filter: hue-rotate(140deg);
+}
+
+.card__image_filter_dimmed {
+  filter: brightness(0.7) grayscale(0.6);
+}
+
+.card__image_filter_vivid {
+  filter: contrast(1.15) saturate(1.4);
+}
+
+.card__label {
+  position: absolute;
+  inset-block-start: 25px;
+  inset-inline-end: var(--label-offset-inline, 25px);
+  font-family: var(--font-family-accent, 'Press Start 2P'), monospace;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--label-color, #000);
+  text-shadow:
+    -1px -1px 0 var(--label-stroke-color, #fff),
+    1px -1px 0 var(--label-stroke-color, #fff),
+    -1px 1px 0 var(--label-stroke-color, #fff),
+    1px 1px 0 var(--label-stroke-color, #fff);
+  opacity: 0.5;
+  mix-blend-mode: hard-light;
+}
+
+@supports (-webkit-text-stroke: 1px #fff) or (text-stroke: 1px #fff) {
+  .card__label {
+    text-shadow: none;
+    -webkit-text-stroke: 1px var(--label-stroke-color, #fff);
+    text-stroke: 1px var(--label-stroke-color, #fff);
+  }
+}
+
+.card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 25px;
+  border-block-start: 2px solid var(--accent-color, #000);
+}
+
+.card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+}
+
+.card__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Кнопка-обёртка сердца: только рамка при фокусе, остальные состояния — у иконки */
+.card__icon-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  block-size: 38px;
+  padding: 0;
+  border: 2px solid transparent;
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--accent-color, #000);
+}
+
+/* Кнопки Like, «Сохранить на память» и «ОК» */
+.button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 17px;
+  border: 2px solid var(--accent-color, #000);
+  background-color: var(--surface-color, #fff);
+  font-family: var(--font-family-accent, 'Press Start 2P'), monospace;
+  font-size: 14px;
+  line-height: 1.143;
+  isolation: isolate;
+  cursor: pointer;
+  transition: box-shadow 0.3s ease;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-color, #000);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s ease-in-out;
+}
+
+.button:hover::before {
+  transform: scaleX(1);
+}
+
+.button:focus {
+  outline: none;
+}
+
+.button:focus-visible {
+  box-shadow: 2px 2px 0 var(--accent-color, #000);
+}
+
+.button__text,
+.button__icon {
+  position: relative;
+  z-index: 1;
+  color: var(--button-text-color, #fff);
+  mix-blend-mode: difference;
+}
+
+.card__like-button {
+  min-inline-size: 130px;
+}
+
+/* Подвал с кнопкой модального окна */
+.footer {
+  display: flex;
+  justify-content: center;
+}
+
+.footer__save-button {
+  padding: 15px 20px;
+}
+
+.footer__save-icon {
+  flex-shrink: 0;
+  inline-size: var(--save-icon-size, 21px);
+  block-size: var(--save-icon-size, 21px);
+}
+
+/* Модальное окно */
+.dialog {
+  display: none;
+  inline-size: var(--dialog-width, 357px);
+  max-inline-size: calc(100% - 20px);
+  padding: 30px var(--dialog-padding-inline, 30px);
+  border: 2px solid var(--accent-color, #000);
+  background-color: var(--surface-color, #fff);
+  font-family: var(--font-family-accent, 'Press Start 2P'), monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-color, #000);
+}
+
+.dialog[open] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 30px 20px;
+}
+
+.dialog::backdrop {
+  background-color: var(--backdrop-color, rgb(0 0 0 / 75%));
+}
+
+.dialog__icon {
+  inline-size: 39px;
+  block-size: 39px;
+}
+
+.dialog__text {
+  text-transform: uppercase;
+}
+
+.dialog__form {
+  grid-column: 1 / -1;
+}
+
+.dialog__button {
+  inline-size: 100%;
+}
+
+@media (width <= 375px) {
+  .footer__save-button {
+    flex-direction: column;
+  }
 }

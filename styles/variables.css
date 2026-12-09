@@ -1,1 +1,51 @@
 /* В этом файле будут храниться все значения переменных в исходном состоянии, а так же их изменения в зависимости от ширины устройства */
+
+:root {
+  /* Шрифты */
+  --font-family-main: 'Inter';
+  --font-family-accent: 'Press Start 2P';
+  --font-weight-text: 400;
+  --font-weight-title: 700;
+
+  /* Цвета */
+  --text-color: #000;
+  --accent-color: #000;
+  --surface-color: #fff;
+  --button-text-color: #fff;
+  --contour-color: #000;
+  --animation-fill-color: #f00;
+  --label-color: #000;
+  --label-stroke-color: #fff;
+  --backdrop-color: rgb(0 0 0 / 75%);
+
+  /* Фон страницы: сетка из полос и затемнение книзу */
+  --page-background-color: #e7e7e7;
+  --page-background-image:
+    repeating-linear-gradient(to right, #d3d3d3 0 2px, transparent 2px 4px),
+    repeating-linear-gradient(to bottom, #d3d3d3 0 2px, transparent 2px 4px),
+    linear-gradient(to bottom, #e7e7e7 0.01%, #1a1a1a 100%);
+
+  /* Резиновые размеры: от макета 375px до макета 1440px */
+  --block-width: clamp(375px, 260.56px + 30.52vw, 700px);
+  --header-padding-block: clamp(120px, 117.18px + 0.75vw, 128px);
+  /* min() с vw уменьшает логотип на экранах уже 375px, чтобы не было горизонтального скролла */
+  --logo-font-size: min(
+    clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem),
+    13.06vw
+  );
+  --header-title-font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);
+  --label-offset-inline: clamp(11px, 6.07px + 1.31vw, 25px);
+
+  /* Кнопки и модальное окно */
+  --save-icon-size: 21px;
+  --dialog-width: 357px;
+  --dialog-padding-inline: 30px;
+}
+
+@media (width <= 375px) {
+  :root {
+    --save-icon-size: 28px;
+    --dialog-width: 341px;
+    --dialog-padding-inline: 40px;
+  }
+}
