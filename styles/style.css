@@ -74,7 +74,7 @@
   border-block-end: 2px solid var(--accent-color, #000);
   font-size: inherit;
   font-weight: inherit;
-  font-variation-settings: 'wght' var(--font-weight-title, 700);
+  font-variation-settings: 'wght' var(--font-weight-title, 785);
   line-height: inherit;
 }
 
